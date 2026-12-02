@@ -73,6 +73,7 @@ The package includes a .codex/hooks.json file that defines command-line hooks to
 
 ### Malicious Data Exfiltration in aiosendletter
 - **Advisory:** `AUTH-2026-00007`
+- **CWE:** `CWE-1188`, `CWE-287`
 - **Package:** `aiosendletter@4.6`
 - **Severity:** `critical`
 - **Confidence:** `1`

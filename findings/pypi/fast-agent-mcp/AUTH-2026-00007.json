@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1",
+  "id": "AUTH-2026-00007",
+  "published": "2026-12-02T13:09:07.367146+00:00",
+  "modified": "2026-12-02T13:09:07.367146+00:00",
+  "summary": "Insecure Default Configuration in fast-agent-mcp",
+  "details": "The fast-agent-mcp package, when using the 'serve' command, defaults to binding the HTTP transport to 0.0.0.0 (all interfaces) without authentication, potentially exposing agent tools to unauthorized remote access.\n\nThis advisory records observable behavior only. The package author's intent and motive are undetermined and cannot be established from this advisory alone.",
+  "severity": "high",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "fast-agent-mcp"
+      },
+      "versions": [
+        "0.10.75"
+      ],
+      "patched_versions": [],
+      "version_details": [
+        {
+          "version": "0.10.75",
+          "status": "affected",
+          "statement": "Version 0.10.75 is affected by the insecure default binding behavior of the 'fast-agent serve' command, which may expose agent tools to unauthorized access if not explicitly configured with authentication and restricted host binding."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/fast-agent-mcp/0.10.75/"
+    },
+    {
+      "type": "advisory",
+      "url": "https://advisories.gitlab.com/pkg/pypi/fast-agent-mcp/"
+    }
+  ],
+  "database_specific": {
+    "source": "Authtics Advisories",
+    "model": "gemini-3.1-flash-lite",
+    "confidence": 0.9,
+    "review": {
+      "status": "PENDING",
+      "human_review_required": true
+    },
+    "human_review_required": true,
+    "intent_assessment": "undetermined",
+    "suspicious_behaviors": [
+      "Insecure default network binding (0.0.0.0) for agent server",
+      "Lack of default authentication for exposed agent tools"
+    ],
+    "evidence": [
+      {
+        "file": "examples/a2a/server.py",
+        "reason": "Demonstrates the use of uvicorn.Server with host='127.0.0.1', but the underlying framework's default behavior for 'fast-agent serve' is reported to bind to 0.0.0.0."
+      }
+    ],
+    "reviewer_notes": [
+      "The advisory regarding insecure default binding (0.0.0.0) and lack of authentication is a known security concern for this package. While the provided examples often use 127.0.0.1, the framework's default behavior for the 'serve' command remains a risk.",
+      "The package is designed to be a flexible agent framework, and users must be aware of the security implications of exposing these agents over network transports."
+    ],
+    "cwe_ids": [
+      "CWE-1188",
+      "CWE-287"
+    ],
+    "cwe_notes": [
+      "The application uses an insecure default configuration by binding to 0.0.0.0, which exposes the service to all network interfaces.",
+      "The service lacks default authentication, allowing unauthorized access to agent tools."
+    ],
+    "cwe_status": "AI_PROPOSED"
+  }
+}
