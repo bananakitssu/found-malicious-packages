@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.1",
+  "id": "AUTH-2027-00002",
+  "published": "2027-01-01T19:29:39.414007+00:00",
+  "modified": "2027-01-01T19:29:39.414007+00:00",
+  "summary": "Denial of Service in redis-parser via Unvalidated RESP Array Length",
+  "details": "The redis-parser package version 3.0.0 is vulnerable to a Denial of Service (DoS) attack due to improper validation of RESP protocol array length headers.\n\nThis advisory records observable behavior only. The package author's intent and motive are undetermined and cannot be established from this advisory alone.",
+  "severity": "high",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "redis-parser"
+      },
+      "versions": [
+        "3.0.0"
+      ],
+      "patched_versions": [],
+      "version_details": [
+        {
+          "version": "3.0.0",
+          "status": "affected",
+          "statement": "The version 3.0.0 of redis-parser is affected by a Denial of Service vulnerability (CVE-2026-97057) because it does not validate the multi-bulk length field in RESP protocol responses, allowing a malicious Redis server to crash the client process."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/redis-parser/v/3.0.0"
+    },
+    {
+      "type": "advisory",
+      "url": "https://sentinelone.com/vulnerability-database/cve-2026-97057"
+    }
+  ],
+  "database_specific": {
+    "source": "Authtics Advisories",
+    "model": "gemini-3.1-flash-lite",
+    "confidence": 1,
+    "review": {
+      "status": "PENDING",
+      "human_review_required": true
+    },
+    "human_review_required": true,
+    "intent_assessment": "undetermined",
+    "suspicious_behaviors": [
+      "The parser fails to validate the multi-bulk length value during RESP protocol parsing, allowing an attacker to supply an excessively large length value.",
+      "This lack of validation can trigger an uncaught RangeError in the Node.js runtime when attempting to allocate or iterate over an array based on the untrusted length, leading to a process crash."
+    ],
+    "evidence": [
+      {
+        "file": "lib/parser.js",
+        "reason": "The parseArray function (lines 204-213) and parseArrayElements function (lines 291-306) trust the length value parsed from the RESP header without validating it against reasonable bounds, leading to potential RangeError exceptions."
+      }
+    ],
+    "reviewer_notes": [
+      "The vulnerability is identified as CVE-2026-97057 (also referenced as CVE-2026-93435 in some databases).",
+      "The issue is a classic DoS vulnerability where untrusted input (the RESP array length) is used to control memory allocation or loop bounds without sanitization.",
+      "The package is confirmed to be affected in version 3.0.0."
+    ],
+    "cwe_ids": [
+      "CWE-20",
+      "CWE-400"
+    ],
+    "cwe_notes": [
+      "The parser fails to validate the multi-bulk length field, which is a form of improper input validation.",
+      "The lack of validation allows an attacker to trigger a process crash via resource exhaustion or memory allocation issues, leading to a Denial of Service."
+    ],
+    "cwe_status": "AI_PROPOSED"
+  }
+}
