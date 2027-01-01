@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "AUTH-2027-00001",
+  "published": "2027-01-01T19:29:39.414007+00:00",
+  "modified": "2027-01-01T19:29:39.414007+00:00",
+  "summary": "Arbitrary File Read in esbuild Development Server on Windows",
+  "details": "esbuild 0.28.2 is reported to be vulnerable to CWE-59 (Improper Link Resolution Before File Access) when using the development server (--serve) on Windows.\n\nThis advisory records observable behavior only. The package author's intent and motive are undetermined and cannot be established from this advisory alone.",
+  "severity": "medium",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "esbuild"
+      },
+      "versions": [
+        "0.28.2"
+      ],
+      "patched_versions": [],
+      "version_details": [
+        {
+          "version": "0.28.2",
+          "status": "affected",
+          "statement": "esbuild 0.28.2 is affected by an arbitrary file read vulnerability when using the development server on Windows due to improper handling of NTFS junctions."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/esbuild/v/0.28.2"
+    }
+  ],
+  "database_specific": {
+    "source": "Authtics Advisories",
+    "model": "gemini-3.1-flash-lite",
+    "confidence": 0.9,
+    "review": {
+      "status": "PENDING",
+      "human_review_required": true
+    },
+    "human_review_required": true,
+    "intent_assessment": "undetermined",
+    "suspicious_behaviors": [
+      "The development server (--serve) follows NTFS junctions placed inside the served root without resolving the reparse point, potentially allowing access to files outside the intended directory."
+    ],
+    "evidence": [
+      {
+        "file": "N/A",
+        "reason": "A public security report (GitHub issue #4693) describes a vulnerability in esbuild 0.28.2 where the development server follows NTFS junctions on Windows, bypassing boundary checks and allowing arbitrary file read."
+      }
+    ],
+    "reviewer_notes": [
+      "The vulnerability is reported as CWE-59 (Improper Link Resolution Before File Access).",
+      "The report specifically identifies version 0.28.2 as affected.",
+      "The issue is currently open on the project's GitHub repository as of the time of analysis.",
+      "This is a potential finding based on a public security report, not a confirmed CVE with a fix at this time."
+    ],
+    "cwe_ids": [
+      "CWE-59"
+    ],
+    "cwe_notes": [
+      "The advisory explicitly identifies the vulnerability as CWE-59, involving improper handling of NTFS junctions (links) that allows access to files outside the intended directory."
+    ],
+    "cwe_status": "AI_PROPOSED"
+  }
+}
