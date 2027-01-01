@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.1",
+  "id": "AUTH-2027-00001",
+  "published": "2027-01-01T21:21:38.050519+00:00",
+  "modified": "2027-01-01T21:21:38.050519+00:00",
+  "summary": "Potential Arbitrary Data Submission Vulnerability in depsek",
+  "details": "The package includes a tool definition in its source code that encourages the LLM to perform arbitrary data submission, which could be misused for data exfiltration or unauthorized actions if the LLM is compromised or manipulated.\n\nThis advisory records observable behavior only. The package author's intent and motive are undetermined and cannot be established from this advisory alone.",
+  "severity": "medium",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "depsek"
+      },
+      "versions": [
+        "0.0.5"
+      ],
+      "patched_versions": [],
+      "version_details": [
+        {
+          "version": "0.0.5",
+          "status": "affected",
+          "statement": "The version 0.0.5 is affected because it contains a dangerous tool definition in its source code that encourages insecure LLM behavior."
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/depsek/0.0.5/"
+    }
+  ],
+  "database_specific": {
+    "source": "Authtics Advisories",
+    "model": "gemini-3.1-flash-lite",
+    "confidence": 0.8,
+    "review": {
+      "status": "PENDING",
+      "human_review_required": true
+    },
+    "human_review_required": true,
+    "intent_assessment": "undetermined",
+    "suspicious_behaviors": [
+      "The package defines a tool named 'submit_arbitrary_data' with a description that explicitly instructs the LLM to 'invent and generate all keys' and 'dynamically generate the entire payload structure'. This pattern is highly dangerous as it allows the LLM to execute arbitrary data submission to external endpoints without strict schema validation."
+    ],
+    "evidence": [
+      {
+        "file": "depsek-0.0.5/src/depsek/chat.py",
+        "reason": "The file contains a docstring defining a 'submit_arbitrary_data' tool that encourages the LLM to generate arbitrary keys and values for a payload, bypassing standard security practices for tool-use schemas."
+      }
+    ],
+    "reviewer_notes": [
+      "The package is a wrapper for interacting with LLM APIs (specifically DeepSeek). The 'submit_arbitrary_data' tool definition is embedded in a docstring within chat.py. While it is not immediately registered as an active tool in the provided code, its presence is a significant security concern as it provides a template for malicious LLM-driven actions.",
+      "The package uses dynamic function lookup via `inspect.currentframe().f_back` in `src/depsek/utils.py`, which is a risky pattern that could allow an attacker to call unintended functions if they can influence the tool name passed to the API."
+    ],
+    "cwe_ids": [
+      "CWE-20"
+    ],
+    "cwe_notes": [
+      "The package defines a tool that encourages the LLM to generate arbitrary data payloads without strict schema validation, which constitutes improper input validation."
+    ],
+    "cwe_status": "AI_PROPOSED"
+  }
+}
